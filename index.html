@@ -113,120 +113,6 @@
             transform: translateY(-2px);
             box-shadow: 0 8px 25px rgba(107, 114, 128, 0.4);
         }
-        /* Add this CSS to your existing styles */
-.share-id-display {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    color: white;
-    border-radius: 12px;
-    padding: 15px 20px;
-    margin: 20px 0;
-    font-weight: 600;
-    text-align: center;
-    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    display: none;
-    position: relative;
-    overflow: hidden;
-}
-
-.share-id-display.show {
-    display: block;
-    animation: slideIn 0.3s ease-out;
-}
-
-.share-id-display::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    animation: shimmer 2s infinite;
-}
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes shimmer {
-    0% {
-        left: -100%;
-    }
-    100% {
-        left: 100%;
-    }
-}
-
-.share-id-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.share-id-text {
-    font-size: 1.1em;
-}
-
-.share-id-value {
-    font-family: 'Courier New', monospace;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 8px 15px;
-    border-radius: 8px;
-    font-size: 1.2em;
-    font-weight: 700;
-    letter-spacing: 1px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.copy-share-btn {
-    background: rgba(255, 255, 255, 0.9);
-    color: #d97706;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 8px;
-    font-size: 0.9em;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    margin-left: 10px;
-}
-
-.copy-share-btn:hover {
-    background: white;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-.copy-share-btn:active {
-    transform: translateY(0);
-}
-
-.copy-share-btn.copied {
-    background: #10b981;
-    color: white;
-}
-
-@media (max-width: 768px) {
-    .share-id-content {
-        flex-direction: column;
-        gap: 15px;
-    }
-    
-    .share-id-value {
-        font-size: 1em;
-        word-break: break-all;
-    }
-}
 
         .auth-btn.email {
             background: #10b981;
@@ -249,39 +135,134 @@
             transform: translateY(-2px);
             box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
         }
-        /* Add this CSS to your existing styles */
-.password-group {
-    position: relative;
-}
 
-.password-toggle {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 1.2em;
-    color: #6b7280;
-    padding: 5px;
-    border-radius: 4px;
-    transition: color 0.2s ease;
-}
+        .share-id-display {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
 
-.password-toggle:hover {
-    color: #4f46e5;
-}
+        .share-id-display.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
 
-.password-toggle:focus {
-    outline: none;
-    color: #4f46e5;
-}
+        .share-id-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
 
-.form-group input[type="password"], 
-.form-group input[type="text"] {
-    padding-right: 45px; /* Make space for the eye icon */
-}
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .share-id-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .share-id-text {
+            font-size: 1.1em;
+        }
+
+        .share-id-value {
+            font-family: 'Courier New', monospace;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .copy-share-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #d97706;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-left: 10px;
+        }
+
+        .copy-share-btn:hover {
+            background: white;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .copy-share-btn:active {
+            transform: translateY(0);
+        }
+
+        .copy-share-btn.copied {
+            background: #10b981;
+            color: white;
+        }
+
+        .password-group {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            color: #6b7280;
+            padding: 5px;
+            border-radius: 4px;
+            transition: color 0.2s ease;
+        }
+
+        .password-toggle:hover,
+        .password-toggle:focus {
+            outline: none;
+            color: #4f46e5;
+        }
+
+        .form-group input[type="password"],
+        .form-group input[type="text"] {
+            padding-right: 45px;
+        }
 
         .share-input {
             width: 100%;
@@ -306,6 +287,7 @@
             font-size: 0.9em;
             cursor: pointer;
             transition: all 0.3s ease;
+            margin-left: 10px;
         }
 
         .logout-btn:hover {
@@ -327,7 +309,7 @@
             border: 1px solid #a7f3d0;
             border-radius: 12px;
             padding: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             color: #065f46;
             text-align: center;
             font-weight: 600;
@@ -363,11 +345,6 @@
             border-color: #4f46e5;
             background: #eef2ff;
             transform: scale(1.02);
-        }
-
-        .upload-area.disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
         }
 
         .upload-icon {
@@ -438,6 +415,355 @@
             font-size: 0.9em;
             cursor: pointer;
             transition: all 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .file-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .file-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+
+        .file-info {
+            color: #6b7280;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .download-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .download-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .status-message {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 12px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .status-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .status-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .status-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4f46e5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+            font-size: 1.1em;
+            grid-column: 1 / -1;
+        }
+
+        .empty-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .quota-info {
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 0.9em;
+            color: #0c4a6e;
+        }
+
+        .email-form {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #e5e7eb;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+        }
+
+        .email-form.show {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .form-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-buttons .primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .form-buttons .primary:hover {
+            background: #4338ca;
+        }
+
+        .form-buttons .secondary {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .form-buttons .secondary:hover {
+            background: #e5e7eb;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .content, .auth-section {
+                padding: 20px;
+            }
+
+            .upload-area {
+                padding: 30px 20px;
+            }
+
+            .files-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-info {
+                position: static;
+                margin-top: 20px;
+            }
+
+            .file-actions {
+                flex-direction: column;
+            }
+
+            .share-id-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .share-id-value {
+                font-size: 1em;
+                word-break: break-all;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 SKVault</h1>
+            <p>Secure File Storage System</p>
+            <div class="user-info" id="user-info">
+                <span id="user-display"></span>
+                <button class="logout-btn" id="logout-btn">Logout</button>
+            </div>
+        </div>
+
+        <div class="auth-section" id="auth-section">
+            <h2 style="margin-bottom: 30px; color: #1f2937;">Sign in to access your files</h2>
+
+            <div class="auth-buttons">
+                <button class="auth-btn google" id="google-btn">
+                    <span>🔍</span>
+                    Sign in with Google
+                </button>
+                <button class="auth-btn email" id="email-btn">
+                    <span>📧</span>
+                    Sign in with Email
+                </button>
+                <button class="auth-btn anonymous" id="anonymous-btn">
+                    <span>👤</span>
+                    Continue as Guest
+                </button>
+                <button class="auth-btn share" id="join-share-btn">
+                    <span>🔗</span>
+                    Join by Share ID
+                </button>
+                <input class="share-input" id="share-id-input" placeholder="Enter Share ID">
+            </div>
+
+            <div class="email-form" id="email-form">
+                <h3 style="margin-bottom: 20px; color: #1f2937;">Email Authentication</h3>
+                <div class="form-group">
+                    <label for="email-input">Email Address</label>
+                    <input type="email" id="email-input" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="password-input">Password</label>
+                    <div class="password-group">
+                        <input type="password" id="password-input" placeholder="Enter your password">
+                        <button type="button" class="password-toggle" id="password-toggle" title="Show password">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button class="primary" id="signin-btn">Sign In</button>
+                    <button class="primary" id="signup-btn">Sign Up</button>
+                    <button class="secondary" id="cancel-btn">Cancel</button>
+                </div>
+            </div>
+
+            <p style="margin-top: 20px; color: #6b7280; font-size: 0.9em;">
+                Your files are private and secure. Guest users can access files temporarily on this device only.
+            </p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content" id="main-content">
+            <div class="connection-status" id="connection-status">
+                <span class="loading"></span>
+                Connecting to Supabase...
+            </div>
+
+            <div class="share-id-display" id="share-id-display">
+                <div class="share-id-content"       transition: all 0.3s ease;
         }
 
         .refresh-btn:hover {
