@@ -200,7 +200,7 @@
             background: rgba(255, 255, 255, 0.68);
         }
 
-        /* Hero Banner with Inline Anime Girl Artwork */
+        /* Hero Banner */
         .hero-banner {
             background: linear-gradient(112deg, #312e81 0%, #5b21b6 45%, #a855f7 78%, #f472b6 100%);
             border-radius: 20px;
@@ -476,7 +476,7 @@
             text-shadow: 0 2px 8px rgba(49, 46, 129, 0.35);
         }
 
-        /* Responsive Mobile View (Matches Phone Mockup) */
+        /* Responsive Mobile View */
         @media (max-width: 768px) {
             .topbar {
                 background: linear-gradient(135deg, #4338ca, #6d28d9);
@@ -601,7 +601,6 @@
             </aside>
 
             <main class="main-panel">
-                <!-- Personalized Hero Banner with Custom Inline Anime Girl SVG -->
                 <section class="hero-banner" id="hero-banner">
                     <svg class="hero-stars" viewBox="0 0 800 160" preserveAspectRatio="none" aria-hidden="true">
                         <circle cx="90" cy="28" r="2" fill="#fff" opacity="0.7"/>
@@ -617,9 +616,9 @@
                         <div class="hero-title" id="hero-title">Welcome to SKVault! ☁️</div>
                         <div class="hero-sub" id="hero-sub">Your personal cloud storage, always with you.</div>
                     </div>
+
                     <div class="hero-art-group" id="hero-art-group">
                         <div class="hero-script-note">Keep your<br>memories safe ♡</div>
-                        <!-- Self-Contained Cute Anime Girl Illustration (No External Image Needed) -->
                         <svg class="anime-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Anime illustration">
                             <defs>
                                 <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
@@ -641,125 +640,427 @@
                                     <stop offset="100%" stop-color="#c084fc"/>
                                 </linearGradient>
                             </defs>
-                            <!-- Back Flowing Long Hair -->
                             <path d="M46 72 C32 108, 28 158, 40 200 L168 200 C178 156, 174 106, 156 70 C142 36, 122 22, 100 22 C76 22, 58 38, 46 72 Z" fill="url(#hairGrad)"/>
-                            <!-- Hair Crown & Top Volume -->
                             <ellipse cx="101" cy="68" rx="54" ry="48" fill="url(#hairGrad)"/>
-                            <!-- Hair Highlight Band -->
                             <path d="M56 64 Q101 52 146 64 Q142 74 101 66 Q60 74 56 64 Z" fill="url(#hairShine)"/>
-                            <!-- Neck & Shoulders -->
                             <rect x="91" y="122" width="20" height="24" rx="8" fill="#f7c5b0"/>
                             <path d="M54 200 C56 164, 74 146, 101 146 C128 146, 146 164, 150 200 Z" fill="url(#topGrad)"/>
-                            <!-- White Collar Detail -->
                             <path d="M84 147 L101 164 L118 147" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                            <!-- Face Shape -->
                             <path d="M64 76 C64 48, 138 48, 138 76 C138 108, 122 129, 101 129 C80 129, 64 108, 64 76 Z" fill="url(#skinGrad)"/>
-                            <!-- Soft Rosy Cheeks -->
                             <ellipse cx="78" cy="101" rx="8.5" ry="4.5" fill="#fb7185" opacity="0.45"/>
                             <ellipse cx="124" cy="101" rx="8.5" ry="4.5" fill="#fb7185" opacity="0.45"/>
-                            <!-- Happy Closed Smiling Eyes -->
                             <path d="M74 91 Q82 82 90 91" fill="none" stroke="#3b2621" stroke-width="3.2" stroke-linecap="round"/>
                             <path d="M112 91 Q120 82 128 91" fill="none" stroke="#3b2621" stroke-width="3.2" stroke-linecap="round"/>
-                            <!-- Gentle Eyebrows -->
                             <path d="M75 79 Q82 76 89 79" fill="none" stroke="#4e342e" stroke-width="2" stroke-linecap="round"/>
                             <path d="M113 79 Q120 76 127 79" fill="none" stroke="#4e342e" stroke-width="2" stroke-linecap="round"/>
-                            <!-- Cute Nose & Warm Smile -->
                             <circle cx="101" cy="100" r="1.4" fill="#d99b84"/>
                             <path d="M93 109 Q101 117 109 109" fill="none" stroke="#be185d" stroke-width="2.6" stroke-linecap="round"/>
-                            <!-- Front Bangs & Side Locks -->
                             <path d="M56 76 C60 42, 86 28, 104 28 C124 28, 144 44, 146 78 C138 64, 132 54, 126 48 C124 62, 118 72, 112 76 C110 62, 105 52, 101 46 C97 54, 92 66, 88 76 C82 66, 78 56, 75 48 C68 58, 62 68, 56 76 Z" fill="url(#hairGrad)"/>
-                            <!-- Side Hair Strands Framing Face -->
                             <path d="M62 72 C56 102, 58 134, 68 158 C68 132, 68 104, 70 84 Z" fill="#3b2621"/>
                             <path d="M140 72 C146 102, 144 134, 134 158 C134 132, 134 104, 132 84 Z" fill="#3b2621"/>
-                            <!-- Cute Hand Resting Near Chin -->
                             <path d="M68 200 C68 176, 74 152, 82 136 C86 128, 95 128, 96 136 C97 144, 92 156, 90 166 L86 200 Z" fill="url(#skinGrad)" stroke="#f3b69f" stroke-width="1.5"/>
                         </svg>
                     </div>
                 </section>
-                <script>
-    const uploadZone = document.getElementById("upload-zone");
-const pickBtn = document.getElementById("pick-btn");
-const fileInput = document.getElementById("file-input");
-const toastArea = document.getElementById("toast-area");
-const refreshBtn = document.getElementById("refresh-btn");
-const filesGrid = document.getElementById("files-grid");
 
-let currentUser = null;
+                <div class="info-panel" id="shared-panel">
+                    <h3>🔗 Cross-Device Sync</h3>
+                    <p>Sign in with <strong id="sync-email-text">your email</strong> on any phone, tablet, or laptop to upload and download your files seamlessly.</p>
+                </div>
 
-function notify(msg, type) {
-    const target = currentUser ? toastArea : authMsg;
-    const div = document.createElement("div");
-    div.className = "toast " + (type || "info");
-    div.textContent = msg;
-    target.prepend(div);
-    setTimeout(function () { div.remove(); }, 6000);
-}
+                <div class="info-panel" id="settings-panel">
+                    <h3>⚙️ Vault Account</h3>
+                    <p>Signed in as: <strong id="settings-email-text"></strong><br>Bucket: <strong>vault (Private)</strong> • Max upload size: <strong>50MB per file</strong></p>
+                </div>
 
-if (!window.supabase || !window.supabase.createClient) {
-    notify("Supabase library failed to load from CDN. Check your internet connection and reload.", "error");
-    return;
-}
+                <section class="upload-zone" id="upload-zone">
+                    <div class="cloud-upload-icon" aria-hidden="true">
+                        <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+                            <path d="M38.7 20.08A14.98 14.98 0 0 0 24 8c-5.78 0-10.8 3.28-13.3 8.08A11.99 11.99 0 0 0 0 28c0 6.62 5.38 12 12 12h26c5.52 0 10-4.48 10-10 0-5.28-4.1-9.56-9.3-9.92z" fill="#4f46e5"/>
+                            <path d="M24 18l-6 6h4v8h4v-8h4l-6-6z" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <div class="upload-heading">Tap to choose files or drag & drop here</div>
+                    <div class="upload-sub">Max 50MB per file • Synced to your account</div>
+                    <button type="button" class="choose-btn" id="pick-btn">📁 Choose Files</button>
+                    <input type="file" id="file-input" multiple>
+                </section>
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+                <div id="toast-area"></div>
 
-function formatBytes(bytes) {
-    if (!bytes) return "0 B";
-    const units = ["B", "KB", "MB", "GB"];
-    const i = Math.floor(Math.log(bytes) / Math.log(1024));
-    return (bytes / Math.pow(1024, i)).toFixed(2) + " " + units[i];
-}
+                <div class="files-header">
+                    <div class="files-title">
+                        <span style="color: #4338ca;">☁️</span>
+                        <span id="files-heading">Your Cloud Files</span>
+                    </div>
+                    <button type="button" class="refresh-btn" id="refresh-btn">↻ Refresh</button>
+                </div>
 
-function escapeHtml(text) {
-    return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-}
+                <div class="files-grid" id="files-grid">
+                    <div class="empty">Loading your files...</div>
+                </div>
+            </main>
+        </div>
 
-function escapeJs(text) {
-    return String(text).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-}
+        <footer class="mobile-wave-footer" id="mobile-footer">
+            <svg class="wave-top" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,0 L400,0 L400,12 Q300,32 200,14 Q100,-2 0,18 Z" fill="#f8f5ff"/>
+            </svg>
+            <div class="dream-text">Dream Big, Banya ♡</div>
+        </footer>
+    </div>
+    <script>
+    (function () {
+        const SUPABASE_URL = "https://mfdjfrxflxprwbdkqxyc.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_R69sN7eBqyyT4XNURkZLyQ_mdYO2gJC";
+        const BUCKET = "vault";
+        const MAX_SIZE = 50 * 1024 * 1024;
+        const SPECIAL_EMAIL = "kallolinisamal5192@gmail.com";
 
-function isImageFile(name) {
-    return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name);
-}
+        const authBox = document.getElementById("auth-box");
+        const vaultBox = document.getElementById("vault-box");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const signinBtn = document.getElementById("signin-btn");
+        const signupBtn = document.getElementById("signup-btn");
+        const authMsg = document.getElementById("auth-msg");
+        const logoutBtn = document.getElementById("logout-btn");
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const sidebar = document.getElementById("sidebar");
+        const navItems = document.querySelectorAll(".nav-item[data-tab]");
+        const heroBanner = document.getElementById("hero-banner");
+        const heroTitle = document.getElementById("hero-title");
+        const heroSub = document.getElementById("hero-sub");
+        const heroArtGroup = document.getElementById("hero-art-group");
+        const avatarLetter = document.getElementById("avatar-letter");
+        const profileName = document.getElementById("profile-name");
+        const mobileFooter = document.getElementById("mobile-footer");
+        const sharedPanel = document.getElementById("shared-panel");
+        const settingsPanel = document.getElementById("settings-panel");
+        const syncEmailText = document.getElementById("sync-email-text");
+        const settingsEmailText = document.getElementById("settings-email-text");
+        const uploadZone = document.getElementById("upload-zone");
+        const pickBtn = document.getElementById("pick-btn");
+        const fileInput = document.getElementById("file-input");
+        const toastArea = document.getElementById("toast-area");
+        const refreshBtn = document.getElementById("refresh-btn");
+        const filesGrid = document.getElementById("files-grid");
 
-settingsPanel.classList.toggle("show", tab === "settings");
-sidebar.classList.remove("open");
+        let currentUser = null;
 
-pickBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    fileInput.click();
-});
+        function notify(msg, type) {
+            const target = currentUser ? toastArea : authMsg;
+            if (!target) return;
+            const div = document.createElement("div");
+            div.className = "toast " + (type || "info");
+            div.textContent = msg;
+            target.prepend(div);
+            setTimeout(function () { div.remove(); }, 6000);
+        }
 
-uploadZone.addEventListener("click", function () { fileInput.click(); });
-uploadZone.addEventListener("dragover", function (e) {
-    e.preventDefault();
-    uploadZone.classList.add("dragover");
-});
-uploadZone.addEventListener("dragleave", function () { uploadZone.classList.remove("dragover"); });
-uploadZone.addEventListener("drop", function (e) {
-    e.preventDefault();
-    uploadZone.classList.remove("dragover");
-    Array.from(e.dataTransfer.files).forEach(uploadFile);
-});
+        if (!window.supabase || !window.supabase.createClient) {
+            notify("Supabase library failed to load from CDN. Check your internet connection and reload.", "error");
+            return;
+        }
 
-fileInput.addEventListener("change", function (e) {
-    Array.from(e.target.files).forEach(uploadFile);
-    e.target.value = "";
-});
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-refreshBtn.addEventListener("click", loadFiles);
+        function formatBytes(bytes) {
+            if (!bytes) return "0 B";
+            const units = ["B", "KB", "MB", "GB"];
+            const i = Math.floor(Math.log(bytes) / Math.log(1024));
+            return (bytes / Math.pow(1024, i)).toFixed(2) + " " + units[i];
+        }
 
-db.auth.getSession().then(function (res) {
-    handleSession(res.data ? res.data.session : null);
-});
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
 
-db.auth.onAuthStateChange(function (_event, nextSession) {
-    handleSession(nextSession);
-});
-                
+        function escapeJs(text) {
+            return String(text).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        }
+
+        function isImageFile(name) {
+            return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name);
+        }
+
+        function getPastelCardSvg(name) {
+            if (/\.pdf$/i.test(name)) {
+                return '<svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="110" fill="#fce7f3"/><circle cx="155" cy="30" r="24" fill="#fbcfe8"/><ellipse cx="100" cy="76" rx="44" ry="20" fill="#ffffff"/><circle cx="88" cy="64" r="15" fill="#374151"/><polygon points="75,54 79,40 87,52" fill="#374151"/><polygon points="90,52 98,40 101,54" fill="#374151"/><circle cx="84" cy="63" r="1.8" fill="#f9a8d4"/><circle cx="93" cy="63" r="1.8" fill="#f9a8d4"/><text x="100" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#9d174d" font-family="sans-serif">PDF DOCUMENT</text></svg>';
+            }
+            return '<svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="skyCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a855f7"/><stop offset="65%" stop-color="#f472b6"/><stop offset="100%" stop-color="#fde68a"/></linearGradient></defs><rect width="200" height="110" fill="url(#skyCard)"/><circle cx="100" cy="64" r="18" fill="#fef3c7" opacity="0.9"/><path d="M0,84 Q55,66 110,82 T200,76 L200,110 L0,110 Z" fill="#6d28d9" opacity="0.55"/><path d="M0,92 Q70,78 140,92 T200,88 L200,110 L0,110 Z" fill="#4c1d95" opacity="0.75"/></svg>';
+        }
+
+        function userFolder() {
+            return "files/" + currentUser.id;
+        }
+
+        async function loadFiles() {
+            if (!currentUser) return;
+            filesGrid.innerHTML = '<div class="empty">Loading your files...</div>';
+
+            const folder = userFolder();
+            const res = await db.storage.from(BUCKET).list(folder, {
+                limit: 100,
+                sortBy: { column: "created_at", order: "desc" }
+            });
+
+            if (res.error) {
+                filesGrid.innerHTML = '<div class="empty">Could not load files: ' + escapeHtml(res.error.message) + '</div>';
+                return;
+            }
+
+            const files = (res.data || []).filter(function (f) {
+                return f.name && f.name !== ".emptyFolderPlaceholder";
+            });
+
+            if (files.length === 0) {
+                filesGrid.innerHTML = '<div class="empty">No files yet. Upload a file on any device and it will appear here.</div>';
+                return;
+            }
+
+            const cards = await Promise.all(files.map(async function (file) {
+                const fullPath = folder + "/" + file.name;
+                const signedRes = await db.storage
+                    .from(BUCKET)
+                    .createSignedUrl(fullPath, 3600, { download: file.name });
+
+                const downloadUrl = signedRes.error ? "" : signedRes.data.signedUrl;
+                let thumbHtml = getPastelCardSvg(file.name);
+
+                if (isImageFile(file.name)) {
+                    const previewRes = await db.storage
+                        .from(BUCKET)
+                        .createSignedUrl(fullPath, 3600);
+                    if (!previewRes.error && previewRes.data && previewRes.data.signedUrl) {
+                        thumbHtml = '<img src="' + encodeURI(previewRes.data.signedUrl) + '" alt="' + escapeHtml(file.name) + '" loading="lazy">';
+                    }
+                }
+
+                const sizeText = formatBytes(file.metadata && file.metadata.size ? file.metadata.size : 0);
+                const dateText = file.created_at ? new Date(file.created_at).toLocaleDateString() : "";
+
+                return (
+                    '<div class="file-card">' +
+                        '<div class="file-thumb">' + thumbHtml + '</div>' +
+                        '<div class="file-details">' +
+                            '<div class="file-name">' + escapeHtml(file.name) + '</div>' +
+                            '<div class="file-meta">' + sizeText + (dateText ? " • " + dateText : "") + '</div>' +
+                        '</div>' +
+                        '<div class="file-actions">' +
+                            '<button type="button" class="dl-btn" onclick="window.__skDownload(\'' + encodeURI(downloadUrl) + '\', \'' + escapeJs(file.name) + '\')">⬇ Download</button>' +
+                            '<button type="button" class="del-btn" onclick="window.__skDelete(\'' + escapeJs(file.name) + '\')">🗑 Delete</button>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }));
+
+            filesGrid.innerHTML = cards.join("");
+        }
+
+        window.__skDownload = function (url, name) {
+            if (!url) {
+                notify("Could not create download link.", "error");
+                return;
+            }
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = name;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        };
+
+        window.__skDelete = async function (name) {
+            if (!currentUser) return;
+            if (!confirm('Delete "' + name + '"?')) return;
+
+            const res = await db.storage.from(BUCKET).remove([userFolder() + "/" + name]);
+            if (res.error) {
+                notify("Delete failed: " + res.error.message, "error");
+                return;
+            }
+            notify('Deleted "' + name + '".', "success");
+            await loadFiles();
+        };
+
+        async function uploadFile(file) {
+            if (!currentUser || !file) return;
+            if (file.size > MAX_SIZE) {
+                notify('"' + file.name + '" exceeds the 50MB limit.', "error");
+                return;
+            }
+
+            notify('Uploading "' + file.name + '"...', "info");
+            const res = await db.storage
+                .from(BUCKET)
+                .upload(userFolder() + "/" + file.name, file, {
+                    upsert: true,
+                    contentType: file.type || "application/octet-stream"
+                });
+
+            if (res.error) {
+                notify('Upload failed for "' + file.name + '": ' + res.error.message, "error");
+                return;
+            }
+
+            notify('Uploaded "' + file.name + '". Available on any device with this login.', "success");
+            await loadFiles();
+        }
+
+        async function handleSession(session) {
+            currentUser = session && session.user ? session.user : null;
+            if (currentUser) {
+                const email = currentUser.email || "";
+                const isBanya = email.trim().toLowerCase() === SPECIAL_EMAIL;
+                authBox.style.display = "none";
+                vaultBox.classList.add("show");
+
+                syncEmailText.textContent = email;
+                settingsEmailText.textContent = email;
+
+                if (isBanya) {
+                    document.title = "SKVault - Banya's Vault";
+                    avatarLetter.textContent = "B";
+                    profileName.textContent = "Banya";
+                    heroTitle.textContent = "Welcome, Banya! 💜";
+                    heroSub.textContent = "Your personal cloud storage, always with you.";
+                    heroArtGroup.style.display = "flex";
+                    mobileFooter.classList.add("vip-visible");
+                } else {
+                    document.title = "SKVault - Cross-Device File Vault";
+                    avatarLetter.textContent = (email[0] || "U").toUpperCase();
+                    profileName.textContent = email.split("@")[0] || "User";
+                    heroTitle.textContent = "Welcome to SKVault! ☁️";
+                    heroSub.textContent = "Your personal cloud storage, always with you.";
+                    heroArtGroup.style.display = "none";
+                    mobileFooter.classList.remove("vip-visible");
+                }
+
+                await loadFiles();
+            } else {
+                document.title = "SKVault - Cross-Device File Vault";
+                authBox.style.display = "flex";
+                vaultBox.classList.remove("show");
+                mobileFooter.classList.remove("vip-visible");
+                filesGrid.innerHTML = "";
+            }
+        }
+
+        signinBtn.addEventListener("click", async function () {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            if (!email || !password) {
+                notify("Enter both email and password.", "error");
+                return;
+            }
+            signinBtn.disabled = true;
+            signinBtn.textContent = "Signing in...";
+            try {
+                const res = await db.auth.signInWithPassword({ email: email, password: password });
+                if (res.error) {
+                    notify("Sign in failed: " + res.error.message, "error");
+                } else if (res.data && res.data.session) {
+                    await handleSession(res.data.session);
+                }
+            } catch (err) {
+                notify("Sign in error: " + err.message, "error");
+            } finally {
+                signinBtn.disabled = false;
+                signinBtn.textContent = "Sign In";
+            }
+        });
+
+        signupBtn.addEventListener("click", async function () {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            if (!email || password.length < 6) {
+                notify("Enter a valid email and a password of at least 6 characters.", "error");
+                return;
+            }
+            signupBtn.disabled = true;
+            signupBtn.textContent = "Creating...";
+            try {
+                const res = await db.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: { emailRedirectTo: window.location.origin }
+                });
+                if (res.error) {
+                    notify("Sign up failed: " + res.error.message, "error");
+                } else if (res.data && res.data.session) {
+                    await handleSession(res.data.session);
+                } else {
+                    notify("Check your email inbox to confirm your account, then sign in.", "success");
+                }
+            } catch (err) {
+                notify("Sign up error: " + err.message, "error");
+            } finally {
+                signupBtn.disabled = false;
+                signupBtn.textContent = "Sign Up";
+            }
+        });
+
+        logoutBtn.addEventListener("click", async function () {
+            await db.auth.signOut();
+            await handleSession(null);
+        });
+
+        mobileMenuBtn.addEventListener("click", function () {
+            sidebar.classList.toggle("open");
+        });
+
+        navItems.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                navItems.forEach(function (b) { b.classList.remove("active"); });
+                btn.classList.add("active");
+                const tab = btn.dataset.tab;
+                heroBanner.style.display = tab === "home" ? "flex" : "none";
+                uploadZone.style.display = (tab === "home" || tab === "files") ? "block" : "none";
+                sharedPanel.classList.toggle("show", tab === "shared");
+                settingsPanel.classList.toggle("show", tab === "settings");
+                sidebar.classList.remove("open");
+            });
+        });
+
+        pickBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            fileInput.click();
+        });
+
+        uploadZone.addEventListener("click", function () { fileInput.click(); });
+        uploadZone.addEventListener("dragover", function (e) {
+            e.preventDefault();
+            uploadZone.classList.add("dragover");
+        });
+        uploadZone.addEventListener("dragleave", function () { uploadZone.classList.remove("dragover"); });
+        uploadZone.addEventListener("drop", function (e) {
+            e.preventDefault();
+            uploadZone.classList.remove("dragover");
+            Array.from(e.dataTransfer.files).forEach(uploadFile);
+        });
+
+        fileInput.addEventListener("change", function (e) {
+            Array.from(e.target.files).forEach(uploadFile);
+            e.target.value = "";
+        });
+
+        refreshBtn.addEventListener("click", loadFiles);
+
+        db.auth.getSession().then(function (res) {
+            handleSession(res.data ? res.data.session : null);
+        });
+
+        db.auth.onAuthStateChange(function (_event, nextSession) {
+            handleSession(nextSession);
+        });
+    })();
     </script>
-            </body>
-            </html>
+</body>
+</html>
