@@ -4,199 +4,428 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SKVault - Cross-Device File Vault</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #ede9fe 0%, #fce7f3 52%, #e0e7ff 100%);
             min-height: 100vh;
-            padding: 20px;
+            color: #1e1b4b;
         }
-        .container {
-            max-width: 840px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.96);
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+
+        /* Auth View */
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
             overflow: hidden;
         }
-        .header {
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        .auth-header {
+            background: linear-gradient(135deg, #4338ca, #7c3aed);
             color: white;
             padding: 28px 24px;
             text-align: center;
         }
-        .header h1 { font-size: 2.2em; margin-bottom: 6px; }
-        .header p { opacity: 0.92; }
-        .user-bar {
-            margin-top: 14px;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .user-bar.show { display: flex; }
-        .user-chip {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-weight: 600;
-            font-size: 0.92em;
-        }
-        .logout-btn {
-            background: #ef4444;
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .auth-box, .vault-box { padding: 32px 24px; }
-        .vault-box { display: none; }
-        .vault-box.show { display: block; }
-        .form-card {
-            max-width: 400px;
-            margin: 0 auto;
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            padding: 24px;
-        }
+        .auth-header h1 { font-size: 2em; margin-bottom: 6px; }
+        .auth-header p { opacity: 0.92; font-size: 0.95em; }
+        .auth-body { padding: 28px 24px; }
         .form-group { margin-bottom: 16px; text-align: left; }
         .form-group label {
             display: block;
             margin-bottom: 6px;
             font-weight: 600;
             color: #374151;
+            font-size: 0.92em;
         }
         .form-group input {
             width: 100%;
-            padding: 11px 12px;
+            padding: 12px 14px;
             border: 1px solid #d1d5db;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 1em;
+            outline: none;
         }
-        .btn-row { display: flex; gap: 10px; margin-top: 16px; }
+        .form-group input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+        .btn-row { display: flex; gap: 10px; margin-top: 18px; }
         .btn {
             border: none;
             border-radius: 10px;
-            padding: 11px 16px;
+            padding: 12px 16px;
             font-size: 0.98em;
             font-weight: 600;
             cursor: pointer;
         }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-primary { background: #4f46e5; color: white; flex: 1; }
+        .btn-primary { background: #4338ca; color: white; flex: 1; }
         .btn-secondary { background: #10b981; color: white; flex: 1; }
 
-        .vip-banner {
+        /* App Dashboard Shell */
+        .app-shell {
             display: none;
-            background: linear-gradient(120deg, #4338ca 0%, #7c3aed 55%, #ec4899 100%);
-            color: white;
-            border-radius: 16px;
-            padding: 20px 22px;
-            margin-bottom: 18px;
-            box-shadow: 0 8px 22px rgba(109, 40, 217, 0.24);
+            min-height: 100vh;
+            flex-direction: column;
         }
-        .vip-banner.show {
+        .app-shell.show { display: flex; }
+
+        /* Top Bar */
+        .topbar {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #ede9fe;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 1.48em;
+            font-weight: 800;
+            color: #1e1b4b;
+        }
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4338ca, #7c3aed);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(67, 56, 202, 0.28);
+            flex-shrink: 0;
+        }
+        .profile-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f5f3ff;
+            border: 1px solid #ddd6fe;
+            padding: 6px 14px 6px 7px;
+            border-radius: 999px;
+            font-weight: 700;
+            color: #312e81;
+            font-size: 0.95em;
+        }
+        .avatar-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4338ca, #7c3aed);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95em;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: white;
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+
+        /* Workspace Split */
+        .workspace {
+            display: flex;
+            flex: 1;
+            max-width: 1240px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .sidebar {
+            width: 230px;
+            background: linear-gradient(180deg, rgba(245, 243, 255, 0.92) 0%, rgba(252, 231, 243, 0.88) 100%);
+            border-right: 1px solid #ede9fe;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: none;
+            background: transparent;
+            color: #312e81;
+            font-size: 0.98em;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+        .nav-item:hover { background: rgba(124, 58, 237, 0.09); }
+        .nav-item.active {
+            background: #ddd6fe;
+            color: #3730a3;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.14);
+        }
+        .nav-item.logout-nav {
+            margin-top: auto;
+            color: #dc2626;
+        }
+        .nav-item.logout-nav:hover { background: #fee2e2; }
+
+        /* Main Panel */
+        .main-panel {
+            flex: 1;
+            padding: 26px 28px 36px;
+            background: rgba(255, 255, 255, 0.68);
+        }
+
+        /* Hero Banner with Inline Anime Girl Artwork */
+        .hero-banner {
+            background: linear-gradient(112deg, #312e81 0%, #5b21b6 45%, #a855f7 78%, #f472b6 100%);
+            border-radius: 20px;
+            padding: 0 24px 0 28px;
+            min-height: 156px;
+            color: white;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            flex-wrap: wrap;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 28px rgba(91, 33, 182, 0.24);
+            position: relative;
+            overflow: hidden;
         }
-        .vip-title { font-size: 1.35em; font-weight: 800; margin-bottom: 4px; }
-        .vip-sub { font-size: 0.95em; opacity: 0.95; }
-        .vip-badge {
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.88em;
-            font-weight: 700;
+        .hero-stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        .hero-copy {
+            z-index: 2;
+            padding: 22px 0;
+            max-width: 460px;
+        }
+        .hero-title {
+            font-size: 1.9em;
+            font-weight: 800;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.3px;
+        }
+        .hero-sub {
+            font-size: 1.02em;
+            opacity: 0.96;
+        }
+        .hero-art-group {
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            align-self: flex-end;
+            height: 156px;
+        }
+        .hero-script-note {
+            align-self: center;
+            font-family: 'Comic Sans MS', 'Segoe Print', cursive;
+            font-size: 0.98em;
+            color: #fdf4ff;
+            text-align: center;
+            line-height: 1.35;
+            text-shadow: 0 2px 8px rgba(76, 29, 149, 0.45);
+            transform: rotate(-4deg);
+            margin-right: 4px;
+        }
+        .anime-svg {
+            width: 156px;
+            height: 156px;
+            display: block;
+            flex-shrink: 0;
         }
 
-        .status-banner {
-            padding: 14px;
-            border-radius: 10px;
-            margin-bottom: 18px;
-            font-weight: 600;
-            text-align: center;
-            background: #d1fae5;
-            color: #065f46;
-            border: 1px solid #a7f3d0;
-        }
-        .upload-zone {
-            border: 2px dashed #8b5cf6;
-            border-radius: 14px;
-            padding: 32px 20px;
-            text-align: center;
-            background: #faf8ff;
-            cursor: pointer;
+        /* Info Panels for Shared / Settings */
+        .info-panel {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #ede9fe;
+            border-radius: 16px;
+            padding: 20px 22px;
             margin-bottom: 20px;
+            box-shadow: 0 4px 14px rgba(30, 27, 75, 0.05);
         }
-        .upload-zone.dragover { border-color: #4f46e5; background: #eef2ff; }
+        .info-panel.show { display: block; }
+        .info-panel h3 { margin-bottom: 8px; color: #1e1b4b; }
+        .info-panel p { color: #4b5563; font-size: 0.95em; line-height: 1.55; }
+
+        /* Upload Zone */
+        .upload-zone {
+            border: 2px dashed #a78bfa;
+            border-radius: 18px;
+            padding: 28px 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            cursor: pointer;
+            margin-bottom: 22px;
+            transition: all 0.2s ease;
+        }
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: #4338ca;
+            background: #f5f3ff;
+        }
+        .cloud-upload-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .upload-heading {
+            font-size: 1.08em;
+            font-weight: 700;
+            color: #1e1b4b;
+            margin-bottom: 4px;
+        }
+        .upload-sub {
+            font-size: 0.88em;
+            color: #6b7280;
+            margin-bottom: 14px;
+        }
+        .choose-btn {
+            background: linear-gradient(135deg, #4338ca, #5b21b6);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 11px 24px;
+            font-size: 0.96em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(67, 56, 202, 0.25);
+        }
         #file-input { display: none; }
+
+        /* Toast Messages */
         .toast {
             padding: 12px 16px;
-            border-radius: 10px;
+            border-radius: 12px;
             margin-bottom: 14px;
-            font-weight: 500;
+            font-weight: 600;
             text-align: center;
+            font-size: 0.94em;
             word-break: break-word;
         }
         .toast.info { background: #dbeafe; color: #1e40af; }
         .toast.success { background: #d1fae5; color: #065f46; }
         .toast.error { background: #fee2e2; color: #991b1b; }
+
+        /* Files Header & Grid */
         .files-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 16px;
         }
-        .refresh-btn {
-            background: #10b981;
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
+        .files-title {
+            font-size: 1.25em;
+            font-weight: 800;
+            color: #1e1b4b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
+        .refresh-btn {
+            background: #ffffff;
+            color: #1e1b4b;
+            border: 1px solid #d1d5db;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9em;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        .refresh-btn:hover { background: #f9fafb; }
+
         .files-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
             gap: 16px;
         }
         .file-card {
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            padding: 18px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+            background: #ffffff;
+            border: 1px solid #ede9fe;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 6px 18px rgba(30, 27, 75, 0.06);
+            display: flex;
+            flex-direction: column;
+        }
+        .file-thumb {
+            width: 100%;
+            height: 112px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #ede9fe, #fce7f3);
+            margin-bottom: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .file-thumb img, .file-thumb svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
         .file-name {
             font-weight: 700;
             color: #111827;
-            margin-bottom: 8px;
+            font-size: 0.95em;
+            margin-bottom: 4px;
             word-break: break-word;
         }
         .file-meta {
-            font-size: 0.88em;
+            font-size: 0.82em;
             color: #6b7280;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
-        .file-actions { display: flex; gap: 8px; }
+        .file-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
         .dl-btn {
             flex: 1;
             background: #10b981;
             color: white;
             border: none;
-            padding: 9px 12px;
-            border-radius: 8px;
-            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.85em;
             cursor: pointer;
         }
         .del-btn {
@@ -204,9 +433,10 @@
             background: #ef4444;
             color: white;
             border: none;
-            padding: 9px 12px;
-            border-radius: 8px;
-            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.85em;
             cursor: pointer;
         }
         .empty {
@@ -214,23 +444,113 @@
             text-align: center;
             padding: 36px 16px;
             color: #6b7280;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+        }
+
+        /* Mobile Wave Footer */
+        .mobile-wave-footer {
+            display: none;
+            position: relative;
+            background: linear-gradient(135deg, #4338ca 0%, #7c3aed 55%, #c084fc 100%);
+            color: white;
+            text-align: center;
+            padding: 26px 16px 22px;
+            margin-top: auto;
+            overflow: hidden;
+        }
+        .mobile-wave-footer svg.wave-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 22px;
+        }
+        .dream-text {
+            position: relative;
+            z-index: 2;
+            font-family: 'Comic Sans MS', 'Segoe Print', cursive;
+            font-size: 1.25em;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-shadow: 0 2px 8px rgba(49, 46, 129, 0.35);
+        }
+
+        /* Responsive Mobile View (Matches Phone Mockup) */
+        @media (max-width: 768px) {
+            .topbar {
+                background: linear-gradient(135deg, #4338ca, #6d28d9);
+                color: white;
+                padding: 14px 18px;
+                border-bottom: none;
+            }
+            .brand { color: white; font-size: 1.32em; }
+            .brand-logo {
+                background: white;
+                box-shadow: none;
+            }
+            .brand-logo svg path { fill: #4338ca; }
+            .profile-pill { display: none; }
+            .mobile-menu-btn { display: inline-flex; }
+
+            .workspace { flex-direction: column; }
+            .sidebar {
+                display: none;
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #ddd6fe;
+                padding: 12px 16px;
+            }
+            .sidebar.open { display: flex; }
+
+            .main-panel { padding: 16px; }
+            .hero-banner {
+                padding: 0 12px 0 18px;
+                min-height: 132px;
+                border-radius: 18px;
+            }
+            .hero-title { font-size: 1.42em; }
+            .hero-sub { font-size: 0.9em; }
+            .hero-script-note { display: none; }
+            .hero-art-group { height: 132px; }
+            .anime-svg { width: 124px; height: 132px; }
+
+            .refresh-btn {
+                background: #10b981;
+                color: white;
+                border: none;
+            }
+            .files-grid { grid-template-columns: 1fr; }
+            .file-card {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 12px;
+            }
+            .file-thumb {
+                width: 58px;
+                height: 58px;
+                margin-bottom: 0;
+                flex-shrink: 0;
+            }
+            .file-details { flex: 1; min-width: 150px; }
+            .file-meta { margin-bottom: 0; }
+            .file-actions { width: 100%; margin-top: 2px; }
+
+            .mobile-wave-footer.vip-visible { display: block; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1 id="main-title">🔐 SKVault</h1>
-            <p id="main-subtitle">Access your files from any device with your login</p>
-            <div class="user-bar" id="user-bar">
-                <span class="user-chip" id="user-email"></span>
-                <button class="logout-btn" id="logout-btn">Logout</button>
+    <!-- Email Sign-In View -->
+    <div class="auth-wrapper" id="auth-box">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>🔐 SKVault</h1>
+                <p>Access your files from any device with your login</p>
             </div>
-        </div>
-
-        <div class="auth-box" id="auth-box">
-            <div class="form-card">
-                <h2 style="margin-bottom: 18px; color: #111827; text-align: center;">Email Sign In</h2>
+            <div class="auth-body">
+                <h2 style="margin-bottom: 16px; color: #111827; text-align: center; font-size: 1.3em;">Email Sign In</h2>
                 <div id="auth-msg"></div>
                 <div class="form-group">
                     <label for="email">Email</label>
@@ -241,326 +561,205 @@
                     <input type="password" id="password" placeholder="At least 6 characters" autocomplete="current-password">
                 </div>
                 <div class="btn-row">
-                    <button class="btn btn-primary" id="signin-btn">Sign In</button>
-                    <button class="btn btn-secondary" id="signup-btn">Sign Up</button>
+                    <button type="button" class="btn btn-primary" id="signin-btn">Sign In</button>
+                    <button type="button" class="btn btn-secondary" id="signup-btn">Sign Up</button>
                 </div>
-            </div>
-        </div>
-
-        <div class="vault-box" id="vault-box">
-            <div class="vip-banner" id="vip-banner">
-                <div>
-                    <div class="vip-title">Welcome, Banya! 💜</div>
-                    <div class="vip-sub">Your personal cloud storage, always with you.</div>
-                </div>
-                <div class="vip-badge">✨ Banya's Vault</div>
-            </div>
-
-            <div class="status-banner" id="status-banner">✅ Connected to Supabase</div>
-
-            <div class="upload-zone" id="upload-zone">
-                <div style="font-size: 2.2em; margin-bottom: 8px;">☁️</div>
-                <div style="font-weight: 600; color: #1f2937; margin-bottom: 6px;">
-                    Tap to choose files or drag & drop here
-                </div>
-                <div style="font-size: 0.88em; color: #6b7280;">Max 50MB per file • Synced to your account</div>
-                <button type="button" class="btn btn-primary" id="pick-btn" style="margin-top: 14px; flex: initial;">
-                    Choose Files
-                </button>
-                <input type="file" id="file-input" multiple>
-            </div>
-
-            <div id="toast-area"></div>
-
-            <div class="files-header">
-                <h2 style="font-size: 1.3em; color: #111827;" id="files-heading">Your Cloud Files</h2>
-                <button type="button" class="refresh-btn" id="refresh-btn">Refresh</button>
-            </div>
-
-            <div class="files-grid" id="files-grid">
-                <div class="empty">Loading your files...</div>
             </div>
         </div>
     </div>
 
-    <script type="module">
-        import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+    <!-- Main Vault Dashboard -->
+    <div class="app-shell" id="vault-box">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-logo" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="#ffffff"/>
+                        <rect x="9.5" y="12" width="5" height="4.2" rx="1" fill="#4338ca"/>
+                        <path d="M10.5 12v-1.2a1.5 1.5 0 0 1 3 0V12" stroke="#4338ca" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span>SKVault</span>
+            </div>
 
-        const SUPABASE_URL = "https://mfdjfrxflxprwbdkqxyc.supabase.co";
-        const SUPABASE_KEY = "sb_publishable_R69sN7eBqyyT4XNURkZLyQ_mdYO2gJC";
-        const BUCKET = "vault";
-        const MAX_SIZE = 50 * 1024 * 1024;
-        const SPECIAL_EMAIL = "kallolinisamal5192@gmail.com";
+            <div class="profile-pill" id="profile-pill">
+                <span class="avatar-circle" id="avatar-letter">U</span>
+                <span id="profile-name">User</span>
+                <span style="font-size: 0.78em; opacity: 0.7;">▾</span>
+            </div>
 
-        const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">☰</button>
+        </header>
 
-        const authBox = document.getElementById("auth-box");
-        const vaultBox = document.getElementById("vault-box");
-        const userBar = document.getElementById("user-bar");
-        const userEmailEl = document.getElementById("user-email");
-        const logoutBtn = document.getElementById("logout-btn");
-        const emailInput = document.getElementById("email");
-        const passwordInput = document.getElementById("password");
-        const signinBtn = document.getElementById("signin-btn");
-        const signupBtn = document.getElementById("signup-btn");
-        const authMsg = document.getElementById("auth-msg");
-        const vipBanner = document.getElementById("vip-banner");
-        const mainTitle = document.getElementById("main-title");
-        const mainSubtitle = document.getElementById("main-subtitle");
-        const filesHeading = document.getElementById("files-heading");
-        const uploadZone = document.getElementById("upload-zone");
-        const pickBtn = document.getElementById("pick-btn");
-        const fileInput = document.getElementById("file-input");
-        const toastArea = document.getElementById("toast-area");
-        const refreshBtn = document.getElementById("refresh-btn");
-        const filesGrid = document.getElementById("files-grid");
-        const statusBanner = document.getElementById("status-banner");
+        <div class="workspace">
+            <aside class="sidebar" id="sidebar">
+                <button type="button" class="nav-item active" data-tab="home">🏠 Home</button>
+                <button type="button" class="nav-item" data-tab="files">📁 My Files</button>
+                <button type="button" class="nav-item" data-tab="shared">🔗 Shared</button>
+                <button type="button" class="nav-item" data-tab="settings">⚙️ Settings</button>
+                <button type="button" class="nav-item logout-nav" id="logout-btn">🚪 Logout</button>
+            </aside>
 
-        let currentUser = null;
+            <main class="main-panel">
+                <!-- Personalized Hero Banner with Custom Inline Anime Girl SVG -->
+                <section class="hero-banner" id="hero-banner">
+                    <svg class="hero-stars" viewBox="0 0 800 160" preserveAspectRatio="none" aria-hidden="true">
+                        <circle cx="90" cy="28" r="2" fill="#fff" opacity="0.7"/>
+                        <circle cx="240" cy="22" r="1.5" fill="#fff" opacity="0.6"/>
+                        <circle cx="380" cy="36" r="2.2" fill="#fbcfe8" opacity="0.8"/>
+                        <circle cx="490" cy="24" r="1.8" fill="#fff" opacity="0.75"/>
+                        <path d="M525 32 c-3-4-9-2-9 3 0 4 9 10 9 10s9-6 9-10c0-5-6-7-9-3z" fill="none" stroke="#fdf2f8" stroke-width="1.5" opacity="0.75"/>
+                        <path d="M565 112 c-2.5-3-7-1.5-7 2.5 0 3 7 8 7 8s7-5 7-8c0-4-4.5-5.5-7-2.5z" fill="none" stroke="#fdf2f8" stroke-width="1.4" opacity="0.7"/>
+                        <path d="M768 38 c-3-4-9-2-9 3 0 4 9 10 9 10s9-6 9-10c0-5-6-7-9-3z" fill="none" stroke="#fdf2f8" stroke-width="1.5" opacity="0.75"/>
+                    </svg>
 
-        function notify(msg, type = "info") {
-            const target = currentUser ? toastArea : authMsg;
-            const div = document.createElement("div");
-            div.className = `toast ${type}`;
-            div.textContent = msg;
-            target.prepend(div);
-            setTimeout(() => div.remove(), 5000);
-        }
+                    <div class="hero-copy">
+                        <div class="hero-title" id="hero-title">Welcome to SKVault! ☁️</div>
+                        <div class="hero-sub" id="hero-sub">Your personal cloud storage, always with you.</div>
+                    </div>
+                    <div class="hero-art-group" id="hero-art-group">
+                        <div class="hero-script-note">Keep your<br>memories safe ♡</div>
+                        <!-- Self-Contained Cute Anime Girl Illustration (No External Image Needed) -->
+                        <svg class="anime-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Anime illustration">
+                            <defs>
+                                <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#3b2621"/>
+                                    <stop offset="55%" stop-color="#4e342e"/>
+                                    <stop offset="100%" stop-color="#6d4c41"/>
+                                </linearGradient>
+                                <linearGradient id="hairShine" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0"/>
+                                    <stop offset="50%" stop-color="#fbcfe8" stop-opacity="0.45"/>
+                                    <stop offset="100%" stop-color="#f9a8d4" stop-opacity="0"/>
+                                </linearGradient>
+                                <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ffe8dc"/>
+                                    <stop offset="100%" stop-color="#ffd5c2"/>
+                                </linearGradient>
+                                <linearGradient id="topGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#f472b6"/>
+                                    <stop offset="100%" stop-color="#c084fc"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Back Flowing Long Hair -->
+                            <path d="M46 72 C32 108, 28 158, 40 200 L168 200 C178 156, 174 106, 156 70 C142 36, 122 22, 100 22 C76 22, 58 38, 46 72 Z" fill="url(#hairGrad)"/>
+                            <!-- Hair Crown & Top Volume -->
+                            <ellipse cx="101" cy="68" rx="54" ry="48" fill="url(#hairGrad)"/>
+                            <!-- Hair Highlight Band -->
+                            <path d="M56 64 Q101 52 146 64 Q142 74 101 66 Q60 74 56 64 Z" fill="url(#hairShine)"/>
+                            <!-- Neck & Shoulders -->
+                            <rect x="91" y="122" width="20" height="24" rx="8" fill="#f7c5b0"/>
+                            <path d="M54 200 C56 164, 74 146, 101 146 C128 146, 146 164, 150 200 Z" fill="url(#topGrad)"/>
+                            <!-- White Collar Detail -->
+                            <path d="M84 147 L101 164 L118 147" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Face Shape -->
+                            <path d="M64 76 C64 48, 138 48, 138 76 C138 108, 122 129, 101 129 C80 129, 64 108, 64 76 Z" fill="url(#skinGrad)"/>
+                            <!-- Soft Rosy Cheeks -->
+                            <ellipse cx="78" cy="101" rx="8.5" ry="4.5" fill="#fb7185" opacity="0.45"/>
+                            <ellipse cx="124" cy="101" rx="8.5" ry="4.5" fill="#fb7185" opacity="0.45"/>
+                            <!-- Happy Closed Smiling Eyes -->
+                            <path d="M74 91 Q82 82 90 91" fill="none" stroke="#3b2621" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M112 91 Q120 82 128 91" fill="none" stroke="#3b2621" stroke-width="3.2" stroke-linecap="round"/>
+                            <!-- Gentle Eyebrows -->
+                            <path d="M75 79 Q82 76 89 79" fill="none" stroke="#4e342e" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M113 79 Q120 76 127 79" fill="none" stroke="#4e342e" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Cute Nose & Warm Smile -->
+                            <circle cx="101" cy="100" r="1.4" fill="#d99b84"/>
+                            <path d="M93 109 Q101 117 109 109" fill="none" stroke="#be185d" stroke-width="2.6" stroke-linecap="round"/>
+                            <!-- Front Bangs & Side Locks -->
+                            <path d="M56 76 C60 42, 86 28, 104 28 C124 28, 144 44, 146 78 C138 64, 132 54, 126 48 C124 62, 118 72, 112 76 C110 62, 105 52, 101 46 C97 54, 92 66, 88 76 C82 66, 78 56, 75 48 C68 58, 62 68, 56 76 Z" fill="url(#hairGrad)"/>
+                            <!-- Side Hair Strands Framing Face -->
+                            <path d="M62 72 C56 102, 58 134, 68 158 C68 132, 68 104, 70 84 Z" fill="#3b2621"/>
+                            <path d="M140 72 C146 102, 144 134, 134 158 C134 132, 134 104, 132 84 Z" fill="#3b2621"/>
+                            <!-- Cute Hand Resting Near Chin -->
+                            <path d="M68 200 C68 176, 74 152, 82 136 C86 128, 95 128, 96 136 C97 144, 92 156, 90 166 L86 200 Z" fill="url(#skinGrad)" stroke="#f3b69f" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                </section>
+                           const uploadZone = document.getElementById("upload-zone");
+            const pickBtn = document.getElementById("pick-btn");
+            const fileInput = document.getElementById("file-input");
+            const toastArea = document.getElementById("toast-area");
+            const refreshBtn = document.getElementById("refresh-btn");
+            const filesGrid = document.getElementById("files-grid");
 
-        function formatBytes(bytes) {
-            if (!bytes) return "0 B";
-            const units = ["B", "KB", "MB", "GB"];
-            const i = Math.floor(Math.log(bytes) / Math.log(1024));
-            return `${(bytes / Math.pow(1024, i)).toFixed(2)} ${units[i]}`;
-        }
+            let currentUser = null;
 
-        function escapeHtml(text) {
-            return String(text)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
+            function notify(msg, type) {
+                const target = currentUser ? toastArea : authMsg;
+                const div = document.createElement("div");
+                div.className = "toast " + (type || "info");
+                div.textContent = msg;
+                target.prepend(div);
+                setTimeout(function () { div.remove(); }, 6000);
+            }
 
-        function escapeJs(text) {
-            return String(text).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-        }
+            if (!window.supabase || !window.supabase.createClient) {
+                notify("Supabase library failed to load from CDN. Check your internet connection and reload.", "error");
+                return;
+            }
 
-        function userFolder() {
-            return `files/${currentUser.id}`;
-        }
+            const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        async function loadFiles() {
-            if (!currentUser) return;
-            filesGrid.innerHTML = `<div class="empty">Loading your files...</div>`;
+            function formatBytes(bytes) {
+                if (!bytes) return "0 B";
+                const units = ["B", "KB", "MB", "GB"];
+                const i = Math.floor(Math.log(bytes) / Math.log(1024));
+                return (bytes / Math.pow(1024, i)).toFixed(2) + " " + units[i];
+            }
 
-            const folder = userFolder();
-            const { data, error } = await supabase.storage.from(BUCKET).list(folder, {
-                limit: 100,
-                sortBy: { column: "created_at", order: "desc" }
+            function escapeHtml(text) {
+                return String(text)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function escapeJs(text) {
+                return String(text).replace(/\/g, "\\").replace(/'/g, "\'");
+            }
+
+            function isImageFile(name) {
+                return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name);
+            }
+                settingsPanel.classList.toggle("show", tab === "settings");
+                    sidebar.classList.remove("open");
+                });
             });
 
-            if (error) {
-                filesGrid.innerHTML = `<div class="empty">Could not load files: ${escapeHtml(error.message)}</div>`;
-                return;
-            }
+            pickBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                fileInput.click();
+            });
 
-            const files = (data || []).filter(f => f.name && f.name !== ".emptyFolderPlaceholder");
-            if (files.length === 0) {
-                filesGrid.innerHTML = `<div class="empty">No files yet. Upload a file on any device and it will appear here.</div>`;
-                return;
-            }
+            uploadZone.addEventListener("click", function () { fileInput.click(); });
+            uploadZone.addEventListener("dragover", function (e) {
+                e.preventDefault();
+                uploadZone.classList.add("dragover");
+            });
+            uploadZone.addEventListener("dragleave", function () { uploadZone.classList.remove("dragover"); });
+            uploadZone.addEventListener("drop", function (e) {
+                e.preventDefault();
+                uploadZone.classList.remove("dragover");
+                Array.from(e.dataTransfer.files).forEach(uploadFile);
+            });
 
-            const cards = await Promise.all(files.map(async (file) => {
-                const fullPath = `${folder}/${file.name}`;
-                const { data: signed, error: urlErr } = await supabase.storage
-                    .from(BUCKET)
-                    .createSignedUrl(fullPath, 3600, { download: file.name });
+            fileInput.addEventListener("change", function (e) {
+                Array.from(e.target.files).forEach(uploadFile);
+                e.target.value = "";
+            });
 
-                const url = urlErr ? "" : signed.signedUrl;
-                const sizeText = formatBytes(file.metadata?.size || 0);
-                const dateText = file.created_at ? new Date(file.created_at).toLocaleDateString() : "";
+            refreshBtn.addEventListener("click", loadFiles);
 
-                return `
-                    <div class="file-card">
-                        <div class="file-name">${escapeHtml(file.name)}</div>
-                        <div class="file-meta">${sizeText}${dateText ? ` • ${dateText}` : ""}</div>
-                        <div class="file-actions">
-                            <button class="dl-btn" onclick="triggerDownload('${encodeURI(url)}', '${escapeJs(file.name)}')">
-                                Download
-                            </button>
-                            <button class="del-btn" onclick="triggerDelete('${escapeJs(file.name)}')">
-                                Delete
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }));
+            db.auth.getSession().then(function (res) {
+                handleSession(res.data ? res.data.session : null);
+            });
 
-            filesGrid.innerHTML = cards.join("");
-        }
-
-        window.triggerDownload = (url, name) => {
-            if (!url) {
-                notify("Could not create download link.", "error");
-                return;
-            }
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = name;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-        };
-
-        window.triggerDelete = async (name) => {
-            if (!currentUser) return;
-            if (!confirm(`Delete "${name}"?`)) return;
-
-            const { error } = await supabase.storage.from(BUCKET).remove([`${userFolder()}/${name}`]);
-            if (error) {
-                notify(`Delete failed: ${error.message}`, "error");
-                return;
-            }
-            notify(`Deleted "${name}".`, "success");
-            await loadFiles();
-        };
-
-        async function uploadFile(file) {
-            if (!currentUser || !file) return;
-            if (file.size > MAX_SIZE) {
-                notify(`"${file.name}" exceeds the 50MB limit.`, "error");
-                return;
-            }
-
-            notify(`Uploading "${file.name}"...`, "info");
-            const { error } = await supabase.storage
-                .from(BUCKET)
-                .upload(`${userFolder()}/${file.name}`, file, {
-                    upsert: true,
-                    contentType: file.type || "application/octet-stream"
-                });
-
-            if (error) {
-                notify(`Upload failed for "${file.name}": ${error.message}`, "error");
-                return;
-            }
-
-            notify(`Uploaded "${file.name}". Available on any device with this login.`, "success");
-            await loadFiles();
-        }
-
-        signinBtn.addEventListener("click", async () => {
-            const email = emailInput.value.trim();
-            const password = passwordInput.value;
-            if (!email || !password) {
-                notify("Enter both email and password.", "error");
-                return;
-            }
-            signinBtn.disabled = true;
-            try {
-                const { error } = await supabase.auth.signInWithPassword({ email, password });
-                if (error) notify(`Sign in failed: ${error.message}`, "error");
-            } catch (err) {
-                notify(`Sign in error: ${err.message}`, "error");
-            } finally {
-                signinBtn.disabled = false;
-            }
-        });
-
-        signupBtn.addEventListener("click", async () => {
-            const email = emailInput.value.trim();
-            const password = passwordInput.value;
-            if (!email || password.length < 6) {
-                notify("Enter a valid email and a password of at least 6 characters.", "error");
-                return;
-            }
-            signupBtn.disabled = true;
-            try {
-                const { data, error } = await supabase.auth.signUp({
-                    email,
-                    password,
-                    options: { emailRedirectTo: window.location.origin }
-                });
-                if (error) {
-                    notify(`Sign up failed: ${error.message}`, "error");
-                    return;
-                }
-                if (!data.session) {
-                    notify("Check your email inbox to confirm your account, then sign in.", "success");
-                }
-            } catch (err) {
-                notify(`Sign up error: ${err.message}`, "error");
-            } finally {
-                signupBtn.disabled = false;
-            }
-        });
-
-        logoutBtn.addEventListener("click", async () => {
-            await supabase.auth.signOut();
-        });
-
-        pickBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            fileInput.click();
-        });
-
-        uploadZone.addEventListener("click", () => fileInput.click());
-        uploadZone.addEventListener("dragover", (e) => {
-            e.preventDefault();
-            uploadZone.classList.add("dragover");
-        });
-        uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("dragover"));
-        uploadZone.addEventListener("drop", (e) => {
-            e.preventDefault();
-            uploadZone.classList.remove("dragover");
-            Array.from(e.dataTransfer.files).forEach(uploadFile);
-        });
-
-        fileInput.addEventListener("change", (e) => {
-            Array.from(e.target.files).forEach(uploadFile);
-            e.target.value = "";
-        });
-
-        refreshBtn.addEventListener("click", loadFiles);
-
-        async function handleSession(session) {
-            currentUser = session?.user || null;
-            if (currentUser) {
-                const isBanya = (currentUser.email || "").trim().toLowerCase() === SPECIAL_EMAIL;
-                authBox.style.display = "none";
-                vaultBox.classList.add("show");
-                userBar.classList.add("show");
-                userEmailEl.textContent = currentUser.email || "Signed in";
-                vipBanner.classList.toggle("show", isBanya);
-                mainTitle.textContent = isBanya ? "🔐 SKVault • Banya" : "🔐 SKVault";
-                mainSubtitle.textContent = isBanya
-                    ? "Your personal cloud vault, always with you."
-                    : "Access your files from any device with your login";
-                filesHeading.textContent = isBanya ? "Banya's Cloud Files" : "Your Cloud Files";
-                statusBanner.textContent = "✅ Connected to Supabase";
-                await loadFiles();
-            } else {
-                authBox.style.display = "block";
-                vaultBox.classList.remove("show");
-                userBar.classList.remove("show");
-                vipBanner.classList.remove("show");
-                mainTitle.textContent = "🔐 SKVault";
-                mainSubtitle.textContent = "Access your files from any device with your login";
-                filesHeading.textContent = "Your Cloud Files";
-                userEmailEl.textContent = "";
-                filesGrid.innerHTML = "";
-            }
-        }
-
-        const { data: { session } } = await supabase.auth.getSession();
-        await handleSession(session);
-
-        supabase.auth.onAuthStateChange((_event, nextSession) => {
-            handleSession(nextSession);
-        });
+            db.auth.onAuthStateChange(function (_event, nextSession) {
+                handleSession(nextSession);
+            });
+        })();
     </script>
 </body>
-</html>
+            </html>
