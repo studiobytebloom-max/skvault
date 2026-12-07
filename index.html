@@ -532,4 +532,35 @@
                 const isBanya = (currentUser.email || "").trim().toLowerCase() === SPECIAL_EMAIL;
                 authBox.style.display = "none";
                 vaultBox.classList.add("show");
-                userBar.classList.a
+                userBar.classList.add("show");
+                userEmailEl.textContent = currentUser.email || "Signed in";
+                vipBanner.classList.toggle("show", isBanya);
+                mainTitle.textContent = isBanya ? "🔐 SKVault • Banya" : "🔐 SKVault";
+                mainSubtitle.textContent = isBanya
+                    ? "Your personal cloud vault, always with you."
+                    : "Access your files from any device with your login";
+                filesHeading.textContent = isBanya ? "Banya's Cloud Files" : "Your Cloud Files";
+                statusBanner.textContent = "✅ Connected to Supabase";
+                await loadFiles();
+            } else {
+                authBox.style.display = "block";
+                vaultBox.classList.remove("show");
+                userBar.classList.remove("show");
+                vipBanner.classList.remove("show");
+                mainTitle.textContent = "🔐 SKVault";
+                mainSubtitle.textContent = "Access your files from any device with your login";
+                filesHeading.textContent = "Your Cloud Files";
+                userEmailEl.textContent = "";
+                filesGrid.innerHTML = "";
+            }
+        }
+
+        const { data: { session } } = await supabase.auth.getSession();
+        await handleSession(session);
+
+        supabase.auth.onAuthStateChange((_event, nextSession) => {
+            handleSession(nextSession);
+        });
+    </script>
+</body>
+</html>
