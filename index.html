@@ -13,7 +13,7 @@
             padding: 20px;
         }
         .container {
-            max-width: 860px;
+            max-width: 820px;
             margin: 0 auto;
             background: rgba(255, 255, 255, 0.96);
             border-radius: 20px;
@@ -27,7 +27,7 @@
             text-align: center;
         }
         .header h1 { font-size: 2.2em; margin-bottom: 6px; }
-        .header p { opacity: 0.92; }
+        .header p { opacity: 0.9; }
         .user-bar {
             margin-top: 14px;
             display: none;
@@ -37,13 +37,6 @@
             flex-wrap: wrap;
         }
         .user-bar.show { display: flex; }
-        .user-chip {
-            background: rgba(255, 255, 255, 0.18);
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-weight: 600;
-            font-size: 0.92em;
-        }
         .logout-btn {
             background: #ef4444;
             color: white;
@@ -71,28 +64,12 @@
             font-weight: 600;
             color: #374151;
         }
-        .password-wrap {
-            position: relative;
-        }
         .form-group input {
             width: 100%;
             padding: 11px 12px;
             border: 1px solid #d1d5db;
             border-radius: 8px;
             font-size: 1em;
-        }
-        .password-wrap input {
-            padding-right: 42px;
-        }
-        .toggle-pw {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 1.1em;
         }
         .btn-row { display: flex; gap: 10px; margin-top: 16px; }
         .btn {
@@ -105,33 +82,17 @@
         }
         .btn-primary { background: #4f46e5; color: white; flex: 1; }
         .btn-secondary { background: #10b981; color: white; flex: 1; }
-        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .vip-banner {
+        .vip-note {
             display: none;
-            background: linear-gradient(120deg, #5b21b6 0%, #9333ea 55%, #ec4899 100%);
-            color: #fff;
-            border-radius: 16px;
-            padding: 20px 22px;
-            margin-bottom: 18px;
-            box-shadow: 0 8px 22px rgba(124, 58, 237, 0.22);
-        }
-        .vip-banner.show {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-        .vip-title { font-size: 1.35em; font-weight: 700; margin-bottom: 4px; }
-        .vip-sub { font-size: 0.95em; opacity: 0.95; }
-        .vip-tag {
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 0.88em;
+            background: linear-gradient(120deg, #6d28d9, #db2777);
+            color: white;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 16px;
             font-weight: 600;
+            text-align: center;
         }
+        .vip-note.show { display: block; }
         .status-banner {
             padding: 14px;
             border-radius: 10px;
@@ -142,15 +103,19 @@
             color: #065f46;
             border: 1px solid #a7f3d0;
         }
+        .status-banner.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fecaca;
+        }
         .upload-zone {
-            border: 2px dashed #8b5cf6;
+            border: 2px dashed #9ca3af;
             border-radius: 14px;
             padding: 32px 20px;
             text-align: center;
-            background: #faf8ff;
+            background: #f9fafb;
             cursor: pointer;
             margin-bottom: 20px;
-            transition: all 0.2s ease;
         }
         .upload-zone.dragover { border-color: #4f46e5; background: #eef2ff; }
         #file-input { display: none; }
@@ -160,7 +125,6 @@
             margin-bottom: 14px;
             font-weight: 500;
             text-align: center;
-            word-break: break-word;
         }
         .toast.info { background: #dbeafe; color: #1e40af; }
         .toast.success { background: #d1fae5; color: #065f46; }
@@ -182,7 +146,7 @@
         }
         .files-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 16px;
         }
         .file-card {
@@ -235,10 +199,10 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1 id="vault-heading">🔐 SKVault</h1>
-            <p id="vault-subtitle">Access your files from any device with your login</p>
+            <h1 id="main-title">🔐 SKVault</h1>
+            <p id="main-subtitle">Access your files from any device with your login</p>
             <div class="user-bar" id="user-bar">
-                <span class="user-chip" id="user-email"></span>
+                <span id="user-email"></span>
                 <button class="logout-btn" id="logout-btn">Logout</button>
             </div>
         </div>
@@ -246,36 +210,24 @@
         <div class="auth-box" id="auth-box">
             <div class="form-card">
                 <h2 style="margin-bottom: 18px; color: #111827; text-align: center;">Email Sign In</h2>
-                <div id="auth-toast-area"></div>
-                <form id="auth-form" onsubmit="return false;">
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <div class="password-wrap">
-                            <input type="password" id="password" placeholder="At least 6 characters" autocomplete="current-password" required>
-                            <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Show password">👁️</button>
-                        </div>
-                    </div>
-                    <div class="btn-row">
-                        <button type="submit" class="btn btn-primary" id="signin-btn">Sign In</button>
-                        <button type="button" class="btn btn-secondary" id="signup-btn">Sign Up</button>
-                    </div>
-                </form>
+                <div id="auth-msg"></div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="At least 6 characters" autocomplete="current-password">
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-primary" id="signin-btn">Sign In</button>
+                    <button class="btn btn-secondary" id="signup-btn">Sign Up</button>
+                </div>
             </div>
         </div>
 
         <div class="vault-box" id="vault-box">
-            <div class="vip-banner" id="vip-banner">
-                <div>
-                    <div class="vip-title">Welcome, Banya! 💜</div>
-                    <div class="vip-sub">Your personal cloud storage, always with you.</div>
-                </div>
-                <div class="vip-tag">✨ Private Space</div>
-            </div>
-
+            <div class="vip-note" id="vip-note">💜 Welcome, Banya! Your personal cloud vault is ready.</div>
             <div class="status-banner" id="status-banner">✅ Connected to Supabase</div>
 
             <div class="upload-zone" id="upload-zone">
@@ -284,7 +236,7 @@
                     Tap to choose files or drag & drop here
                 </div>
                 <div style="font-size: 0.88em; color: #6b7280;">Max 50MB per file • Synced to your account</div>
-                <button type="button" class="btn btn-primary" id="pick-btn" style="margin-top: 14px; flex: initial;">
+                <button class="btn btn-primary" id="pick-btn" style="margin-top: 14px; flex: initial;">
                     Choose Files
                 </button>
                 <input type="file" id="file-input" multiple>
@@ -293,8 +245,8 @@
             <div id="toast-area"></div>
 
             <div class="files-header">
-                <h2 style="font-size: 1.3em; color: #111827;" id="files-heading">Your Cloud Files</h2>
-                <button type="button" class="refresh-btn" id="refresh-btn">Refresh</button>
+                <h2 style="font-size: 1.3em; color: #111827;">Your Cloud Files</h2>
+                <button class="refresh-btn" id="refresh-btn">Refresh</button>
             </div>
 
             <div class="files-grid" id="files-grid">
@@ -304,7 +256,7 @@
     </div>
 
     <script type="module">
-        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+        import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
         const SUPABASE_URL = "https://mfdjfrxflxprwbdkqxyc.supabase.co";
         const SUPABASE_KEY = "sb_publishable_R69sN7eBqyyT4XNURkZLyQ_mdYO2gJC";
@@ -319,50 +271,31 @@
         const userBar = document.getElementById("user-bar");
         const userEmailEl = document.getElementById("user-email");
         const logoutBtn = document.getElementById("logout-btn");
-        const authForm = document.getElementById("auth-form");
         const emailInput = document.getElementById("email");
         const passwordInput = document.getElementById("password");
-        const togglePwBtn = document.getElementById("toggle-pw");
         const signinBtn = document.getElementById("signin-btn");
         const signupBtn = document.getElementById("signup-btn");
-        const authToastArea = document.getElementById("auth-toast-area");
+        const authMsg = document.getElementById("auth-msg");
+        const vipNote = document.getElementById("vip-note");
+        const mainTitle = document.getElementById("main-title");
+        const mainSubtitle = document.getElementById("main-subtitle");
         const uploadZone = document.getElementById("upload-zone");
         const pickBtn = document.getElementById("pick-btn");
         const fileInput = document.getElementById("file-input");
         const toastArea = document.getElementById("toast-area");
         const refreshBtn = document.getElementById("refresh-btn");
         const filesGrid = document.getElementById("files-grid");
-        const vipBanner = document.getElementById("vip-banner");
-        const vaultHeading = document.getElementById("vault-heading");
-        const vaultSubtitle = document.getElementById("vault-subtitle");
-        const filesHeading = document.getElementById("files-heading");
+        const statusBanner = document.getElementById("status-banner");
 
         let currentUser = null;
 
         function notify(msg, type = "info") {
-            const target = currentUser ? toastArea : authToastArea;
+            const target = currentUser ? toastArea : authMsg;
             const div = document.createElement("div");
             div.className = `toast ${type}`;
             div.textContent = msg;
             target.prepend(div);
-            setTimeout(() => div.remove(), 6000);
-        }
-
-        function applyPersonalization(email) {
-            const isSpecial = (email || "").trim().toLowerCase() === SPECIAL_EMAIL;
-            if (isSpecial) {
-                document.title = "SKVault - Banya's Vault";
-                vipBanner.classList.add("show");
-                vaultHeading.textContent = "🔐 SKVault • Banya";
-                vaultSubtitle.textContent = "Your personal cloud storage, always with you.";
-                filesHeading.textContent = "Banya's Cloud Files";
-            } else {
-                document.title = "SKVault - Cross-Device File Vault";
-                vipBanner.classList.remove("show");
-                vaultHeading.textContent = "🔐 SKVault";
-                vaultSubtitle.textContent = "Access your files from any device with your login";
-                filesHeading.textContent = "Your Cloud Files";
-            }
+            setTimeout(() => div.remove(), 5000);
         }
 
         function formatBytes(bytes) {
@@ -424,10 +357,10 @@
                         <div class="file-name">${escapeHtml(file.name)}</div>
                         <div class="file-meta">${sizeText}${dateText ? ` • ${dateText}` : ""}</div>
                         <div class="file-actions">
-                            <button type="button" class="dl-btn" onclick="triggerDownload('${encodeURI(url)}', '${escapeJs(file.name)}')">
+                            <button class="dl-btn" onclick="triggerDownload('${encodeURI(url)}', '${escapeJs(file.name)}')">
                                 Download
                             </button>
-                            <button type="button" class="del-btn" onclick="triggerDelete('${escapeJs(file.name)}')">
+                            <button class="del-btn" onclick="triggerDelete('${escapeJs(file.name)}')">
                                 Delete
                             </button>
                         </div>
@@ -490,13 +423,7 @@
             await loadFiles();
         }
 
-        togglePwBtn.addEventListener("click", () => {
-            const isHidden = passwordInput.type === "password";
-            passwordInput.type = isHidden ? "text" : "password";
-            togglePwBtn.textContent = isHidden ? "🙈" : "👁️";
-        });
-
-        async function handleSignIn() {
+        signinBtn.addEventListener("click", async () => {
             const email = emailInput.value.trim();
             const password = passwordInput.value;
             if (!email || !password) {
@@ -504,23 +431,96 @@
                 return;
             }
             signinBtn.disabled = true;
-            signinBtn.textContent = "Signing in...";
-            try {
-                const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-                if (error) {
-                    notify(`Sign in failed: ${error.message}`, "error");
-                    return;
-                }
-                if (data?.session) {
-                    await handleSession(data.session);
-                }
-            } catch (err) {
-                notify(`Sign in error: ${err.message}`, "error");
-            } finally {
-                signinBtn.disabled = false;
-                signinBtn.textContent = "Sign In";
+            const { error } = await supabase.auth.signInWithPassword({ email, password });
+            signinBtn.disabled = false;
+            if (error) notify(`Sign in failed: ${error.message}`, "error");
+        });
+
+        signupBtn.addEventListener("click", async () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            if (!email || password.length < 6) {
+                notify("Enter a valid email and a password of at least 6 characters.", "error");
+                return;
+            }
+            signupBtn.disabled = true;
+            const { data, error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: { emailRedirectTo: window.location.origin }
+            });
+            signupBtn.disabled = false;
+            if (error) {
+                notify(`Sign up failed: ${error.message}`, "error");
+                return;
+            }
+            if (!data.session) {
+                notify("Check your email inbox to confirm your account, then sign in.", "success");
+            }
+        });
+
+        logoutBtn.addEventListener("click", async () => {
+            await supabase.auth.signOut();
+        });
+
+        pickBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            fileInput.click();
+        });
+
+        uploadZone.addEventListener("click", () => fileInput.click());
+        uploadZone.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            uploadZone.classList.add("dragover");
+        });
+        uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("dragover"));
+        uploadZone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove("dragover");
+            Array.from(e.dataTransfer.files).forEach(uploadFile);
+        });
+
+        fileInput.addEventListener("change", (e) => {
+            Array.from(e.target.files).forEach(uploadFile);
+            e.target.value = "";
+        });
+
+        refreshBtn.addEventListener("click", loadFiles);
+
+        async function handleSession(session) {
+            currentUser = session?.user || null;
+            if (currentUser) {
+                const isBanya = (currentUser.email || "").trim().toLowerCase() === SPECIAL_EMAIL;
+                authBox.style.display = "none";
+                vaultBox.classList.add("show");
+                userBar.classList.add("show");
+                userEmailEl.textContent = currentUser.email || "Signed in";
+                vipNote.classList.toggle("show", isBanya);
+                mainTitle.textContent = isBanya ? "🔐 SKVault • Banya" : "🔐 SKVault";
+                mainSubtitle.textContent = isBanya
+                    ? "Your personal cloud vault, always with you."
+                    : "Access your files from any device with your login";
+                statusBanner.textContent = "✅ Connected to Supabase";
+                statusBanner.classList.remove("error");
+                await loadFiles();
+            } else {
+                authBox.style.display = "block";
+                vaultBox.classList.remove("show");
+                userBar.classList.remove("show");
+                vipNote.classList.remove("show");
+                mainTitle.textContent = "🔐 SKVault";
+                mainSubtitle.textContent = "Access your files from any device with your login";
+                userEmailEl.textContent = "";
+                filesGrid.innerHTML = "";
             }
         }
 
-        authForm.addEventListener("submit", async (e) => {
-            e.preventDefault()
+        const { data: { session } } = await supabase.auth.getSession();
+        await handleSession(session);
+
+        supabase.auth.onAuthStateChange((_event, nextSession) => {
+            handleSession(nextSession);
+        });
+    </script>
+</body>
+</html>
