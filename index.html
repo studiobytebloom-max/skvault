@@ -676,90 +676,90 @@
                         </svg>
                     </div>
                 </section>
-                           const uploadZone = document.getElementById("upload-zone");
-            const pickBtn = document.getElementById("pick-btn");
-            const fileInput = document.getElementById("file-input");
-            const toastArea = document.getElementById("toast-area");
-            const refreshBtn = document.getElementById("refresh-btn");
-            const filesGrid = document.getElementById("files-grid");
+                <script>
+    const uploadZone = document.getElementById("upload-zone");
+const pickBtn = document.getElementById("pick-btn");
+const fileInput = document.getElementById("file-input");
+const toastArea = document.getElementById("toast-area");
+const refreshBtn = document.getElementById("refresh-btn");
+const filesGrid = document.getElementById("files-grid");
 
-            let currentUser = null;
+let currentUser = null;
 
-            function notify(msg, type) {
-                const target = currentUser ? toastArea : authMsg;
-                const div = document.createElement("div");
-                div.className = "toast " + (type || "info");
-                div.textContent = msg;
-                target.prepend(div);
-                setTimeout(function () { div.remove(); }, 6000);
-            }
+function notify(msg, type) {
+    const target = currentUser ? toastArea : authMsg;
+    const div = document.createElement("div");
+    div.className = "toast " + (type || "info");
+    div.textContent = msg;
+    target.prepend(div);
+    setTimeout(function () { div.remove(); }, 6000);
+}
 
-            if (!window.supabase || !window.supabase.createClient) {
-                notify("Supabase library failed to load from CDN. Check your internet connection and reload.", "error");
-                return;
-            }
+if (!window.supabase || !window.supabase.createClient) {
+    notify("Supabase library failed to load from CDN. Check your internet connection and reload.", "error");
+    return;
+}
 
-            const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-            function formatBytes(bytes) {
-                if (!bytes) return "0 B";
-                const units = ["B", "KB", "MB", "GB"];
-                const i = Math.floor(Math.log(bytes) / Math.log(1024));
-                return (bytes / Math.pow(1024, i)).toFixed(2) + " " + units[i];
-            }
+function formatBytes(bytes) {
+    if (!bytes) return "0 B";
+    const units = ["B", "KB", "MB", "GB"];
+    const i = Math.floor(Math.log(bytes) / Math.log(1024));
+    return (bytes / Math.pow(1024, i)).toFixed(2) + " " + units[i];
+}
 
-            function escapeHtml(text) {
-                return String(text)
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;");
-            }
+function escapeHtml(text) {
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
 
-            function escapeJs(text) {
-                return String(text).replace(/\/g, "\\").replace(/'/g, "\'");
-            }
+function escapeJs(text) {
+    return String(text).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
 
-            function isImageFile(name) {
-                return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name);
-            }
-                settingsPanel.classList.toggle("show", tab === "settings");
-                    sidebar.classList.remove("open");
-                });
-            });
+function isImageFile(name) {
+    return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name);
+}
 
-            pickBtn.addEventListener("click", function (e) {
-                e.stopPropagation();
-                fileInput.click();
-            });
+settingsPanel.classList.toggle("show", tab === "settings");
+sidebar.classList.remove("open");
 
-            uploadZone.addEventListener("click", function () { fileInput.click(); });
-            uploadZone.addEventListener("dragover", function (e) {
-                e.preventDefault();
-                uploadZone.classList.add("dragover");
-            });
-            uploadZone.addEventListener("dragleave", function () { uploadZone.classList.remove("dragover"); });
-            uploadZone.addEventListener("drop", function (e) {
-                e.preventDefault();
-                uploadZone.classList.remove("dragover");
-                Array.from(e.dataTransfer.files).forEach(uploadFile);
-            });
+pickBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    fileInput.click();
+});
 
-            fileInput.addEventListener("change", function (e) {
-                Array.from(e.target.files).forEach(uploadFile);
-                e.target.value = "";
-            });
+uploadZone.addEventListener("click", function () { fileInput.click(); });
+uploadZone.addEventListener("dragover", function (e) {
+    e.preventDefault();
+    uploadZone.classList.add("dragover");
+});
+uploadZone.addEventListener("dragleave", function () { uploadZone.classList.remove("dragover"); });
+uploadZone.addEventListener("drop", function (e) {
+    e.preventDefault();
+    uploadZone.classList.remove("dragover");
+    Array.from(e.dataTransfer.files).forEach(uploadFile);
+});
 
-            refreshBtn.addEventListener("click", loadFiles);
+fileInput.addEventListener("change", function (e) {
+    Array.from(e.target.files).forEach(uploadFile);
+    e.target.value = "";
+});
 
-            db.auth.getSession().then(function (res) {
-                handleSession(res.data ? res.data.session : null);
-            });
+refreshBtn.addEventListener("click", loadFiles);
 
-            db.auth.onAuthStateChange(function (_event, nextSession) {
-                handleSession(nextSession);
-            });
-        })();
+db.auth.getSession().then(function (res) {
+    handleSession(res.data ? res.data.session : null);
+});
+
+db.auth.onAuthStateChange(function (_event, nextSession) {
+    handleSession(nextSession);
+});
+                
     </script>
-</body>
+            </body>
             </html>
