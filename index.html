@@ -799,6 +799,11 @@
             return "files/" + currentUser.id;
         }
 
+        
+            a.remove();
+        };
+        const fileUrlMap = {};
+
         async function loadFiles() {
             if (!currentUser) return;
             filesGrid.innerHTML = '<div class="empty">Loading your files...</div>';
@@ -823,13 +828,18 @@
                 return;
             }
 
+            Object.keys(fileUrlMap).forEach(function (k) { delete fileUrlMap[k]; });
+
             const cards = await Promise.all(files.map(async function (file) {
                 const fullPath = folder + "/" + file.name;
                 const signedRes = await db.storage
                     .from(BUCKET)
                     .createSignedUrl(fullPath, 3600, { download: file.name });
 
-                const downloadUrl = signedRes.error ? "" : signedRes.data.signedUrl;
+                const downloadUrl = signedRes.error || !signedRes.data ? "" : signedRes.data.signedUrl;
+                const key = encodeURIComponent(file.name);
+                fileUrlMap[key] = downloadUrl;
+
                 let thumbHtml = getPastelCardSvg(file.name);
 
                 if (isImageFile(file.name)) {
@@ -837,7 +847,7 @@
                         .from(BUCKET)
                         .createSignedUrl(fullPath, 3600);
                     if (!previewRes.error && previewRes.data && previewRes.data.signedUrl) {
-                        thumbHtml = '<img src="' + encodeURI(previewRes.data.signedUrl) + '" alt="' + escapeHtml(file.name) + '" loading="lazy">';
+                        thumbHtml = '<img src="' + previewRes.data.signedUrl + '" alt="' + escapeHtml(file.name) + '" loading="lazy">';
                     }
                 }
 
@@ -852,7 +862,7 @@
                             '<div class="file-meta">' + sizeText + (dateText ? " • " + dateText : "") + '</div>' +
                         '</div>' +
                         '<div class="file-actions">' +
-                            '<button type="button" class="dl-btn" onclick="window.__skDownload(\'' + encodeURI(downloadUrl) + '\', \'' + escapeJs(file.name) + '\')">⬇ Download</button>' +
+                            '<button type="button" class="dl-btn" onclick="window.__skDownload(\'' + key + '\', \'' + escapeJs(file.name) + '\')">⬇ Download</button>' +
                             '<button type="button" class="del-btn" onclick="window.__skDelete(\'' + escapeJs(file.name) + '\')">🗑 Delete</button>' +
                         '</div>' +
                     '</div>'
@@ -862,19 +872,29 @@
             filesGrid.innerHTML = cards.join("");
         }
 
-        window.__skDownload = function (url, name) {
+        window.__skDownload = async function (key, name) {
+            const url = fileUrlMap[key];
             if (!url) {
                 notify("Could not create download link.", "error");
                 return;
             }
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = name;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+            try {
+                const resp = await fetch(url);
+                if (!resp.ok) {
+                    throw new Error("HTTP " + resp.status);
+                }
+                const blob = await resp.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = blobUrl;
+                a.download = name;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
+            } catch (err) {
+                notify("Download failed: " + err.message, "error");
+            }
         };
 
         window.__skDelete = async function (name) {
@@ -889,6 +909,7 @@
             notify('Deleted "' + name + '".', "success");
             await loadFiles();
         };
+
 
         async function uploadFile(file) {
             if (!currentUser || !file) return;
